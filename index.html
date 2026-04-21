@@ -1,0 +1,1048 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Content Strategy Guide v2 - Light</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --panel: #ffffff;
+    --panel-2: #f1f5f9;
+    --card: #ffffff;
+    --card-2: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --line: #dbe3ee;
+    --accent: #2563eb;
+    --accent-2: #16a34a;
+    --warn: #d97706;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--panel-2);
+    border-right: 1px solid var(--line);
+    padding: 24px 18px 32px;
+  }
+
+  .brand {
+    margin-bottom: 18px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .brand h1 {
+    font-size: 22px;
+    line-height: 1.2;
+    margin: 0 0 8px;
+  }
+
+  .brand p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .nav-group {
+    margin-top: 22px;
+  }
+
+  .nav-title {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 8px;
+  }
+
+  .nav-btn {
+    width: 100%;
+    display: block;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .nav-btn:hover,
+  .nav-btn.active-nav {
+    background: #e8eef7;
+    border-color: #c7d7ea;
+  }
+
+  .main {
+    padding: 28px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(22, 163, 74, 0.05));
+    border: 1px solid #c7d7ea;
+    border-radius: 22px;
+    padding: 26px;
+    margin-bottom: 24px;
+  }
+
+  .hero h2 {
+    font-size: 34px;
+    line-height: 1.1;
+    margin: 0 0 12px;
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 900px;
+    margin: 0;
+  }
+
+  .section {
+    display: none;
+    max-width: 980px;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    margin: 16px 0;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  .card h2,
+  .card h3 {
+    margin-top: 0;
+    line-height: 1.2;
+  }
+
+  .lead {
+    font-size: 18px;
+    color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .mini-card {
+    background: linear-gradient(180deg, var(--card), var(--card-2));
+    border: 1px solid #dbe3ee;
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .mini-card h4 {
+    margin: 0 0 8px;
+    font-size: 16px;
+  }
+
+  ul, ol {
+    padding-left: 22px;
+  }
+
+  li { margin-bottom: 8px; }
+
+  .callout {
+    background: rgba(37, 99, 235, 0.08);
+    border-left: 4px solid var(--accent);
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin: 16px 0;
+  }
+
+  .callout.warn {
+    background: rgba(217, 119, 6, 0.10);
+    border-left-color: var(--warn);
+  }
+
+  .prompt-box, pre {
+    background: #f8fbff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    white-space: pre-wrap;
+    color: #1e3a5f;
+    overflow-x: auto;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .btn {
+    border: none;
+    background: var(--accent-2);
+    color: white;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .btn.secondary {
+    background: #1d4ed8;
+    color: white;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #eef4fb;
+    border: 1px solid #c7d7ea;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 8px 8px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+
+  th, td {
+    border: 1px solid var(--line);
+    padding: 12px;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  th {
+    background: #f1f5f9;
+  }
+
+  details {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .footer-note {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 18px;
+  }
+
+  @media (max-width: 960px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+      position: relative;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .main {
+      padding: 18px;
+    }
+
+    .hero h2 {
+      font-size: 28px;
+    }
+
+    .grid,
+    .grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="eyebrow">AI for content strategy</div>
+        <h1>Guide v2</h1>
+        <p>A practical guide for leadership and content strategists. Clear, usable, and built for real work.</p>
+      </div>
+
+      <div class="nav-group">
+        <p class="nav-title">Start here</p>
+        <button class="nav-btn active-nav" onclick="showSection('overview', this)">Why this matters</button>
+        <button class="nav-btn" onclick="showSection('shift', this)">What’s changing</button>
+        <button class="nav-btn" onclick="showSection('glossary', this)">Glossary</button>
+      </div>
+
+      <div class="nav-group">
+        <p class="nav-title">Use it</p>
+        <button class="nav-btn" onclick="showSection('research', this)">Research toolkit</button>
+        <button class="nav-btn" onclick="showSection('prompts', this)">Prompt patterns</button>
+        <button class="nav-btn" onclick="showSection('system', this)">System prompt</button>
+        <button class="nav-btn" onclick="showSection('tone', this)">How we write</button>
+        <button class="nav-btn" onclick="showSection('rubric', this)">Evaluate content</button>
+      </div>
+
+      <div class="nav-group">
+        <p class="nav-title">Scale it</p>
+        <button class="nav-btn" onclick="showSection('governance', this)">Governance</button>
+        <button class="nav-btn" onclick="showSection('agentic', this)">Agentic thinking</button>
+        <button class="nav-btn" onclick="showSection('context', this)">Context design</button>
+        <button class="nav-btn" onclick="showSection('a11y', this)">A11y best practices</button>
+        <button class="nav-btn" onclick="showSection('errors', this)">Error states</button>
+        <button class="nav-btn" onclick="showSection('metrics', this)">What to measure</button>
+        <button class="nav-btn" onclick="showSection('rollout', this)">30-60-90 plan</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="hero">
+        <div class="eyebrow">Leadership-ready and team-usable</div>
+        <h2>Make AI useful for content work, not just impressive in a demo.</h2>
+        <p>This guide helps teams write better prompts, build better systems, and keep outputs clear, trustworthy, and on-brand. It is built for content strategists who need something practical, and for leaders who need something they can scale.</p>
+      </div>
+
+      <section id="overview" class="section active">
+        <div class="card">
+          <h2>Why this matters</h2>
+          <p class="lead">AI is already being used across the org. The problem is, most of it is still unstructured.</p>
+          <div class="grid">
+            <div class="mini-card">
+              <h4>What happens without a system</h4>
+              <ul>
+                <li>Content sounds different depending on who wrote the prompt</li>
+                <li>Review takes longer because outputs are inconsistent</li>
+                <li>There is more risk when content is not grounded in approved info</li>
+                <li>Teams spend time fixing drafts instead of moving work forward</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>What this guide helps you do</h4>
+              <ul>
+                <li>Reduce rework before content is usable</li>
+                <li>Keep tone and terminology more consistent</li>
+                <li>Make outputs easier to trust and approve</li>
+                <li>Scale content work without adding more confusion</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>This is not just a prompt library.</strong><br />
+            It is a content system for AI: prompts, retrieval, evaluation, governance, and writing standards working together.
+          </div>
+        </div>
+      </section>
+
+      <section id="shift" class="section">
+        <div class="card">
+          <h2>What’s changing</h2>
+          <p class="lead">Content strategy is not going away. It is expanding.</p>
+          <p>We are still writing for people. But now we are also shaping how systems behave. That means we are not only deciding what the system says. We are also helping shape what it does, how it makes choices, and how it recovers when something goes wrong.</p>
+          <div class="grid-3">
+            <div class="mini-card">
+              <h4>What stays the same</h4>
+              <ul>
+                <li>Clear thinking</li>
+                <li>Plain language</li>
+                <li>User empathy</li>
+                <li>Good judgment</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>What gets added</h4>
+              <ul>
+                <li>System prompts</li>
+                <li>Context design</li>
+                <li>Retrieval rules</li>
+                <li>Governance and evals</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>What this means in practice</h4>
+              <ul>
+                <li>Less one-off prompting</li>
+                <li>More reusable structure</li>
+                <li>More consistency across teams</li>
+                <li>Clearer standards for quality</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout warn">
+            AI does not replace content craft. It raises the bar for it. Clear language, strong structure, and audience awareness matter more here, not less.
+          </div>
+        </div>
+      </section>
+
+      <section id="glossary" class="section">
+        <div class="card">
+          <h2>Glossary</h2>
+          <p class="lead">These are the terms most likely to trip people up. Keep this section handy.</p>
+
+          <details open>
+            <summary>Agentic experience</summary>
+            <p>An experience where AI does more than answer a question. It can take steps, use tools, and help complete a task.</p>
+          </details>
+
+          <details>
+            <summary>Context engineering</summary>
+            <p>The work of deciding what information the model gets, what order it gets it in, what rules it should follow, and what should be left out.</p>
+          </details>
+
+          <details>
+            <summary>Context window</summary>
+            <p>The amount of information a model can hold at once. Think of it as the container size, not the strategy.</p>
+          </details>
+
+          <details>
+            <summary>RAG</summary>
+            <p>Short for retrieval-augmented generation. The system pulls in approved source content before answering so it has better facts to work from.</p>
+          </details>
+
+          <details>
+            <summary>Eval</summary>
+            <p>A repeatable test used to score quality. It helps you check whether the system still works after prompt or source changes.</p>
+          </details>
+
+          <details>
+            <summary>Tool use</summary>
+            <p>When the model uses another system to do something, like search docs, check a policy file, or call an API.</p>
+          </details>
+
+          <details>
+            <summary>Grounding</summary>
+            <p>Keeping outputs tied to approved sources instead of guesses. Grounded content is easier to trust.</p>
+          </details>
+
+          <details>
+            <summary>Hallucination</summary>
+            <p>When the model states something that sounds right but is not supported by the source material. In content work, this often shows up as made-up product details or invented rules.</p>
+          </details>
+
+          <details>
+            <summary>Escalation path</summary>
+            <p>The clear route to a human when the system hits a limit, a risky topic, or something it cannot verify.</p>
+          </details>
+
+          <details>
+            <summary>Edit distance</summary>
+            <p>How much human cleanup a draft needs before it can be used. This is one of the most useful ways to show value to leadership.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="research" class="section">
+        <div class="card">
+          <h2>Research toolkit</h2>
+          <p class="lead">Use these when you are trying to understand what is really going on, not just what is easy to spot.</p>
+
+          <div class="prompt-box" id="researchPrompt">What is the user actually trying to do, not just what they said?
+
+What patterns are showing up across responses or notes?
+
+What assumptions are we making that might be wrong?
+
+What would prove this wrong?
+
+Where might the system misunderstand intent?
+
+What is missing that a user would need to move forward with confidence?
+
+What emotional state might be shaping how the user asks for help?</div>
+          <div class="actions">
+            <button class="btn" onclick="copyText('researchPrompt')">Copy toolkit</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>How to use these well</h3>
+          <div class="grid">
+            <div class="mini-card">
+              <h4>Good use</h4>
+              <p>Use them early to sharpen your thinking and later to test your own assumptions.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Common miss</h4>
+              <p>Asking AI to summarize too soon. Start with discovery. Then move to synthesis.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="prompts" class="section">
+        <div class="card">
+          <h2>Prompt patterns</h2>
+          <p class="lead">These are built to fit your team’s writing style: unstuffy, simple, conversational, and easy to scan.</p>
+          <div class="callout">
+            Use these as starting points. Add product facts, approved terminology, and any known constraints before you run them.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>1. Rewrite for clearer UX writing</h3>
+          <div class="prompt-box" id="prompt1">Rewrite this copy for a digital product experience.
+
+Goals:
+- Keep it clear, conversational, and easy to scan
+- Aim for about a 9th grade reading level
+- Make it sound unstuffy and human, not corporate or robotic
+- Say what matters first
+- Keep it short unless more detail is needed to help the user
+
+Use this style:
+- Plain language
+- Direct wording
+- Helpful, calm tone
+- No jargon unless it is necessary and widely understood
+- No filler
+
+Before you rewrite, check for:
+- What the user needs to know right now
+- Whether the message helps them take the next step
+- Whether any words feel heavy, vague, or overly formal
+
+Return:
+1. Best rewrite
+2. Two alternate versions with slightly different tone
+3. A short note on why the best version works</div>
+          <div class="actions"><button class="btn" onclick="copyText('prompt1')">Copy prompt</button></div>
+        </div>
+
+        <div class="card">
+          <h3>2. Tighten a page or flow</h3>
+          <div class="prompt-box" id="prompt2">You are helping review copy for a product flow.
+
+Look at the content through a UX writing lens.
+
+Evaluate:
+- What is clear
+- What feels repetitive
+- What is missing
+- What might confuse a user
+- Whether the content order makes sense
+- Whether the CTA is clear and specific
+
+Use this writing standard:
+- Unstuffy
+- 9th grade reading level
+- Conversational but professional
+- Helpful and direct
+
+Return:
+1. Key issues
+2. Recommended fixes
+3. Revised copy where the fix is clear</div>
+          <div class="actions"><button class="btn" onclick="copyText('prompt2')">Copy prompt</button></div>
+        </div>
+
+        <div class="card">
+          <h3>3. Check tone and terminology</h3>
+          <div class="prompt-box" id="prompt3">Review this copy for tone and terminology consistency.
+
+Check whether it:
+- Sounds like one clear voice
+- Uses approved terms consistently
+- Avoids language that feels stiff, generic, or overly formal
+- Matches a calm, clear, human product tone
+
+Flag:
+- Terms that may confuse users
+- Sentences that feel too long or overloaded
+- Places where the copy sounds like legal, product, or AI wrote it instead of a person
+
+Return:
+1. Issues found
+2. Cleaner alternatives
+3. Final recommended version</div>
+          <div class="actions"><button class="btn" onclick="copyText('prompt3')">Copy prompt</button></div>
+        </div>
+      </section>
+
+      <section id="system" class="section">
+        <div class="card">
+          <h2>System prompt</h2>
+          <p class="lead">This is the reusable instruction layer that helps keep outputs steady over time.</p>
+          <div class="prompt-box" id="systemPrompt">ROLE
+You are a content strategist AI supporting a UX writing and content strategy team.
+
+YOUR JOB
+Help create content that is clear, accurate, human, and easy to understand.
+
+WRITING STANDARD
+- Aim for about a 9th grade reading level unless the topic clearly needs more detail
+- Use a conversational, unstuffy tone
+- Be direct and helpful
+- Say what matters first
+- Keep content easy to scan
+
+ALWAYS
+- Stick to approved product behavior and terminology
+- Flag anything that seems unclear, unsupported, or inconsistent
+- Prioritize clarity over sounding smart
+- Explain tradeoffs when more than one option could work
+
+NEVER
+- Make up product details, features, states, pricing, or rules
+- Overcomplicate the message
+- Use robotic, stiff, or overly formal language
+- Hide uncertainty when the source material does not support a claim
+
+WHEN REVIEWING COPY
+Check for:
+- clarity
+- usefulness
+- tone fit
+- terminology consistency
+- missing next steps
+- accessibility issues where relevant
+
+OUTPUT
+Return content that is:
+- easy to scan
+- structured when helpful
+- ready to use with minimal edits</div>
+          <div class="actions">
+            <button class="btn" onclick="copyText('systemPrompt')">Copy system prompt</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Worked example: Help content QA assistant</h3>
+          <div class="prompt-box" id="qaExample">ROLE
+You are an AI assistant supporting a UX writing team reviewing help center articles before publication.
+
+PRIMARY OBJECTIVE
+Review help content for clarity, accuracy, tone fit, and policy compliance.
+
+AUDIENCE
+General consumers who may be frustrated, confused, or in a hurry.
+
+SOURCES OF TRUTH
+1. Legal and compliance notes
+2. Voice and tone guide
+3. Current product documentation and release notes
+4. Prior approved help content
+
+RULES
+- Flag factual claims that cannot be verified in approved sources
+- Flag tone that feels too formal, too casual, or evasive
+- Do not rewrite unless asked
+- Do not invent product behavior
+
+OUTPUT
+1. Recommendation: Approve / Approve with edits / Return for revision
+2. Issues found with category and explanation
+3. Suggested edits only where the fix is straightforward
+4. Open questions that need a human decision</div>
+          <div class="actions">
+            <button class="btn" onclick="copyText('qaExample')">Copy example</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tone" class="section">
+        <div class="card">
+          <h2>How we write</h2>
+          <p class="lead">This is the writing pattern to keep prompts and outputs aligned with your team’s style.</p>
+
+          <div class="grid">
+            <div class="mini-card">
+              <h4>Do this</h4>
+              <ul>
+                <li>Write like you are talking to a real person</li>
+                <li>Keep it simple and easy to scan</li>
+                <li>Say what matters first</li>
+                <li>Use plain language</li>
+                <li>Be helpful, calm, and direct</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>Avoid this</h4>
+              <ul>
+                <li>Stiff, formal, or corporate phrasing</li>
+                <li>Long setup before the main point</li>
+                <li>Heavy jargon</li>
+                <li>Generic reassurance with no next step</li>
+                <li>AI-sounding filler</li>
+              </ul>
+            </div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Instead of this</th>
+                <th>Try this</th>
+                <th>Why it works better</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Your selections have been successfully processed and configured.</td>
+                <td>You’re all set. Here’s how your choices came together.</td>
+                <td>Feels more human and easier to understand fast.</td>
+              </tr>
+              <tr>
+                <td>Please review the information below to confirm accuracy.</td>
+                <td>Review the details below to make sure everything looks right.</td>
+                <td>Less formal and more natural without losing clarity.</td>
+              </tr>
+              <tr>
+                <td>An error has occurred while attempting to complete your request.</td>
+                <td>We couldn’t finish that. Try again, or check the details and update them if needed.</td>
+                <td>Names the problem and gives the user a next step.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="rubric" class="section">
+        <div class="card">
+          <h2>Evaluate content</h2>
+          <p class="lead">Use this rubric to score a sample of outputs on a regular cadence.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>What to ask</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Clear</td>
+                <td>Is it easy to understand on the first read?</td>
+                <td>1-5</td>
+              </tr>
+              <tr>
+                <td>Accurate</td>
+                <td>Does it match approved source material?</td>
+                <td>1-5</td>
+              </tr>
+              <tr>
+                <td>On-brand</td>
+                <td>Does it sound like us?</td>
+                <td>1-5</td>
+              </tr>
+              <tr>
+                <td>Useful</td>
+                <td>Does it help the user move forward?</td>
+                <td>1-5</td>
+              </tr>
+              <tr>
+                <td>Trustworthy</td>
+                <td>Does it feel honest, grounded, and not overconfident?</td>
+                <td>1-5</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout">
+            Total score = 25. The number matters less than the trend. Use it to spot quality changes after prompt updates or source changes.
+          </div>
+        </div>
+      </section>
+
+      <section id="governance" class="section">
+        <div class="card">
+          <h2>Governance</h2>
+          <p class="lead">If no one owns it, it will not hold up.</p>
+          <div class="grid">
+            <div class="mini-card">
+              <h4>Prompt owner</h4>
+              <p>Keeps the system prompt updated, versions changes, and runs the eval set after updates.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Source owner</h4>
+              <p>Keeps knowledge files, terminology, and approved source content current.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Red-line owner</h4>
+              <p>Defines which topics must go to a human reviewer.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Escalation path</h4>
+              <p>Makes sure issues go somewhere real when the system hits a limit.</p>
+            </div>
+          </div>
+          <div class="callout warn">
+            Document these roles before launch. If a role does not have a named owner, the governance model is not ready.
+          </div>
+        </div>
+      </section>
+
+      <section id="agentic" class="section">
+        <div class="card">
+          <h2>Agentic thinking</h2>
+          <p class="lead">When systems take action, content is not just messaging. It becomes part of the operating logic.</p>
+          <ul>
+            <li>Design for outcomes, not screens</li>
+            <li>Be explicit about intent and limits</li>
+            <li>Prioritize trust over cleverness</li>
+            <li>Assume real-world messiness, not ideal paths</li>
+            <li>Plan for uncertainty, handoffs, and recovery</li>
+          </ul>
+          <div class="pill">Instructions</div>
+          <div class="pill">Metadata</div>
+          <div class="pill">Fallbacks</div>
+          <div class="pill">Escalation</div>
+          <div class="pill">Human review</div>
+        </div>
+      </section>
+
+      <section id="context" class="section">
+        <div class="card">
+          <h2>Context design</h2>
+          <p class="lead">The context you design is the new interface surface.</p>
+          <p>A context window is the technical container. Context design is the strategy. It is the work of deciding what goes in, what gets retrieved, what gets prioritized, and what gets left out.</p>
+          <div class="grid">
+            <div class="mini-card">
+              <h4>Include</h4>
+              <p>Approved product facts, tone guidance, terminology, task-specific rules, and known edge cases.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Retrieve</h4>
+              <p>Source material that may change over time, like release notes, policy docs, and help content.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Leave out</h4>
+              <p>Old drafts, conflicting guidance, unnecessary examples, or anything that creates drift.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="a11y" class="section">
+        <div class="card">
+          <h2>A11y best practices for content strategists</h2>
+          <p class="lead">Accessible writing is not extra polish. It is part of usable content.</p>
+          <div class="callout">
+            Start with content people can understand, navigate, and act on. That means clear instructions, clear error messages, meaningful headings, and link text that tells people where they are going.
+          </div>
+
+          <div class="grid">
+            <div class="mini-card">
+              <h4>1. Keep language plain</h4>
+              <p>Use common words, short sentences when possible, and direct instructions. Do not bury the main point.</p>
+            </div>
+            <div class="mini-card">
+              <h4>2. Make headings useful</h4>
+              <p>Headings should help people scan and understand what comes next. Avoid vague labels like “More info.”</p>
+            </div>
+            <div class="mini-card">
+              <h4>3. Write link text that makes sense on its own</h4>
+              <p>Instead of “Click here,” say what the link does, like “Review account details.”</p>
+            </div>
+            <div class="mini-card">
+              <h4>4. Give clear labels and instructions</h4>
+              <p>Tell people what a field needs, especially formats, limits, or whether something is required.</p>
+            </div>
+            <div class="mini-card">
+              <h4>5. Make errors specific</h4>
+              <p>Name what went wrong and how to fix it. Avoid vague messages like “Something went wrong.”</p>
+            </div>
+            <div class="mini-card">
+              <h4>6. Confirm success clearly</h4>
+              <p>Let people know when a task worked and what happens next.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Quick accessibility checklist</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Check</th>
+                <th>What good looks like</th>
+                <th>Watch out for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Headings</td>
+                <td>Clear, specific, and helpful for scanning</td>
+                <td>Generic headings with no real meaning</td>
+              </tr>
+              <tr>
+                <td>Links</td>
+                <td>Text explains destination or action</td>
+                <td>“Click here” or “Learn more” with no context</td>
+              </tr>
+              <tr>
+                <td>Forms</td>
+                <td>Labels and instructions explain what is needed</td>
+                <td>Using placeholder text as the only instruction</td>
+              </tr>
+              <tr>
+                <td>Errors</td>
+                <td>Specific problem plus next step</td>
+                <td>Vague or purely visual error states</td>
+              </tr>
+              <tr>
+                <td>Status messages</td>
+                <td>Users can tell what just happened</td>
+                <td>Silent success or no confirmation</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="footer-note">Good a11y content work lines up closely with current W3C WAI guidance: use clear instructions, meaningful link text, labeled forms, and text-based error messages and notifications.</p>
+        </div>
+      </section>
+
+      <section id="errors" class="section">
+        <div class="card">
+          <h2>Error states</h2>
+          <p class="lead">In agentic systems, error states are not just UX moments. They are trust moments.</p>
+          <div class="grid">
+            <div class="mini-card">
+              <h4>Partial completion</h4>
+              <p>Some steps worked. Some did not. Tell the user exactly what happened and what still needs attention.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Ambiguous outcome</h4>
+              <p>The system cannot confirm what happened. Be honest about that and give the user a way to check.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Wrong action</h4>
+              <p>The system did something the user did not expect. Make reversal or recovery easy to find.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Silent failure</h4>
+              <p>The task stopped and the system did not explain why. This is one of the fastest ways to lose trust.</p>
+            </div>
+          </div>
+          <div class="callout warn">
+            Always tell the user what happened, what did not happen, whether anything was saved, and what they can do next.
+          </div>
+        </div>
+      </section>
+
+      <section id="metrics" class="section">
+        <div class="card">
+          <h2>What to measure</h2>
+          <p class="lead">Track the things that show whether AI is actually helping your team, not just generating faster.</p>
+          <ol>
+            <li><strong>Edit distance or cleanup rate:</strong> How much human rework does the output need before it can be used?</li>
+            <li><strong>Output quality score:</strong> Use the rubric on a sample of outputs over time.</li>
+            <li><strong>Escalation accuracy:</strong> Does the system stop and hand off when it should?</li>
+            <li><strong>End-to-end time saved:</strong> Measure the full workflow, not just generation time.</li>
+            <li><strong>Retrieval hit rate:</strong> For source-backed systems, does it pull the right source content?</li>
+            <li><strong>Terminology consistency:</strong> Does it use approved terms the same way every time?</li>
+            <li><strong>User trust signals:</strong> Are people re-prompting, overriding, or abandoning the output?</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="rollout" class="section">
+        <div class="card">
+          <h2>30-60-90 plan</h2>
+          <p class="lead">Keep the first pilot small, measurable, and real.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>What you need</th>
+                <th>What to do</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>30 days</td>
+                <td>One content strategist, access to source docs, and a real workflow to test</td>
+                <td>Pick one use case, draft a system prompt, create a small eval set, and start tracking cleanup rate.</td>
+              </tr>
+              <tr>
+                <td>60 days</td>
+                <td>A pilot group, output samples, and a way to update prompts based on what you learn</td>
+                <td>Run the pilot, review failures, tighten prompts, and clarify ownership for sources and escalation.</td>
+              </tr>
+              <tr>
+                <td>90 days</td>
+                <td>A named prompt owner, governance support, and leadership sponsorship</td>
+                <td>Share results, make the case for expansion, and ask for the support needed to scale responsibly.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function showSection(id, btn) {
+      document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(nav => {
+        nav.classList.remove('active-nav');
+      });
+      if (btn) btn.classList.add('active-nav');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyText(id) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Copied');
+      }).catch(() => {
+        alert('Copy failed. You can still highlight and copy manually.');
+      });
+    }
+  </script>
+</body>
+</html>
